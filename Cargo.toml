@@ -1,0 +1,24 @@
+[package]
+name = "netherwick"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "A regular-expression engine with a Pike VM, bounded backtracker, lazy DFA and one-pass DFA that must agree exactly"
+repository = "https://github.com/VideoGameOutlaw/netherwick"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "netherwick"
+path = "src/main.rs"
+
+[workspace]
+members = [".", "crates/wasm"]
+
+[profile.release]
+debug = false
+panic = "abort"
+
+[profile.test]
+opt-level = 2

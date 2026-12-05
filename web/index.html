@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netherwick: a regex engine, step by step</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Netherwick</h1>
+  <p>A regular-expression engine in Rust, compiled to WebAssembly. Type a pattern and some text; the matches, the compiled NFA and the Pike VM's threads update as you type.</p>
+</header>
+<main>
+  <section class="inputs">
+    <label for="pattern">Pattern</label>
+    <input id="pattern" type="text" spellcheck="false" autocomplete="off" value="(\w+)@(\w+)\.com">
+    <div id="error" role="alert" hidden></div>
+    <label for="text">Text</label>
+    <textarea id="text" rows="3" spellcheck="false">mail ana@example.com or bo@site.com, not chen@nowhere</textarea>
+  </section>
+  <section>
+    <h2>Matches <span id="count"></span></h2>
+    <div id="highlight" aria-label="Highlighted matches"></div>
+    <ol id="groups"></ol>
+  </section>
+  <section>
+    <h2>Pike VM, one character at a time</h2>
+    <div class="stepper">
+      <button id="prev" type="button" aria-label="Previous step">&#8592;</button>
+      <input id="step" type="range" min="0" max="0" value="0" aria-label="Step">
+      <button id="next" type="button" aria-label="Next step">&#8594;</button>
+    </div>
+    <p id="stepinfo" aria-live="polite"></p>
+    <div id="threads" aria-label="Thread list"></div>
+  </section>
+  <section>
+    <h2>Thompson NFA</h2>
+    <div class="canvas-wrap"><canvas id="nfa" aria-label="NFA graph" role="img"></canvas></div>
+    <p class="legend"><span class="dot live"></span> live thread at this step &nbsp; <span class="dot match"></span> Match</p>
+  </section>
+  <section>
+    <h2>Strategy</h2>
+    <p id="strategy"></p>
+    <details><summary>HIR</summary><pre id="hir"></pre></details>
+  </section>
+</main>
+<footer><a href="https://github.com/VideoGameOutlaw/netherwick">Source on GitHub</a> · MIT licence</footer>
+<script src="app.js"></script>
+</body>
+</html>
